@@ -1,0 +1,12 @@
+{
+  "name": "campus-mate-mvp-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Campus Mate startup-demo prototype based on implementation architecture document",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "smoke": "node scripts/smoke-test.js"
+  }
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Mate 校園揪伴</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+
+    <header class="hero">
+      <div>
+        <p class="badge">NCU Startup Demo</p>
+        <h1>Campus Mate 校園揪伴</h1>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>1. OTP 登入</h2>
+        <form id="otp-request-form" class="inline-form">
+          <label>
+            NCU Email
+            <input id="email-input" type="email" required />
+          </label>
+          <button type="submit">請求 OTP</button>
+        </form>
+        <form id="otp-verify-form" class="inline-form">
+          <label>
+            OTP
+            <input id="otp-input" type="text" required />
+          </label>
+          <button type="submit">登入</button>
+        </form>
+        <div class="status-block">
+          <p>目前帳號：<span id="me-label">尚未登入</span></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. 個人資料與 Avatar</h2>
+        <form id="profile-form" class="grid-form">
+          <label>暱稱<input name="nickname" value="測試同學" /></label>
+          <label>系所<input name="department" value="資訊工程學系" /></label>
+          <label>年級<input name="grade" value="大三" /></label>
+          <label class="full">自介<input name="bio" value="喜歡運動、程式與團體活動" /></label>
+          <label class="full">興趣（逗號分隔）<input name="interests" value="跑步,桌遊,程式" /></label>
+          <button type="submit">更新個人資料</button>
+        </form>
+
+        <form id="avatar-form" class="grid-form compact">
+          <label>Face<select id="face-select"></select></label>
+          <label>Hair<select id="hair-select"></select></label>
+          <label>Eyes<select id="eyes-select"></select></label>
+          <label>Outfit<select id="outfit-select"></select></label>
+          <label>Accessory<select id="accessory-select"></select></label>
+          <label>Background<select id="background-select"></select></label>
+          <button type="submit">更新 Avatar</button>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <h2>3. 活動探索 / 搜尋 / 申請</h2>
+        <form id="activity-filter-form" class="inline-form multi">
+          <label>分類<input name="category" placeholder="fitness / food / study" /></label>
+          <label>標籤<input name="tags" placeholder="跑步,桌遊" /></label>
+          <label>地點<input name="location" placeholder="中大校園" /></label>
+          <label>排序
+            <select name="sort">
+              <option value="recommended">recommended</option>
+              <option value="soonest">soonest</option>
+              <option value="latest">latest</option>
+            </select>
+          </label>
+          <button type="submit">套用篩選</button>
+        </form>
+        <div id="activity-list" class="cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2>4. 建立活動</h2>
+        <form id="create-activity-form" class="grid-form">
+          <label class="full">標題<input name="title" value="期末讀書會（2 小時）" required /></label>
+          <label class="full">描述<input name="description" value="一起準備期末考，歡迎不同科系同學交流。" required /></label>
+          <label>分類<input name="category" value="study" required /></label>
+          <label>標籤<input name="tags" value="讀書會,期末" /></label>
+          <label>地點<input name="locationName" value="總圖一樓" required /></label>
+          <label>開始<input name="startAt" type="datetime-local" required /></label>
+          <label>結束<input name="endAt" type="datetime-local" required /></label>
+          <label>最少人數<input name="minPeople" type="number" value="2" min="2" /></label>
+          <label>最多人數<input name="maxPeople" type="number" value="4" min="2" /></label>
+          <label>需審核
+            <select name="requireApproval">
+              <option value="true">true</option>
+              <option value="false">false</option>
+            </select>
+          </label>
+          <button type="submit">建立活動</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>5. Host 審核申請</h2>
+        <form id="load-applications-form" class="inline-form">
+          <label>Activity ID<input id="applications-activity-id" placeholder="輸入活動 ID" /></label>
+          <button type="submit">載入申請</button>
+        </form>
+        <div id="applications-list" class="cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2>6. 聊天室</h2>
+        <div class="inline-form">
+          <button id="load-rooms-btn" type="button">載入聊天室</button>
+          <label>Room
+            <select id="room-select"></select>
+          </label>
+          <button id="load-messages-btn" type="button">載入訊息</button>
+        </div>
+        <div id="message-list" class="chat-box"></div>
+        <form id="send-message-form" class="inline-form">
+          <label class="full">訊息<input id="chat-message-input" placeholder="輸入訊息..." /></label>
+          <button type="submit">送出</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>7. 完成活動與檢舉</h2>
+        <form id="complete-form" class="grid-form compact">
+          <label>Activity ID<input name="activityId" /></label>
+          <label>評分對象 userId<input name="targetUserId" /></label>
+          <label>正向評價
+            <select name="positive">
+              <option value="true">true</option>
+              <option value="false">false</option>
+            </select>
+          </label>
+          <label>是否出席
+            <select name="attended">
+              <option value="true">true</option>
+              <option value="false">false</option>
+            </select>
+          </label>
+          <label class="full">評語<input name="note" value="互動良好，時間配合度高。" /></label>
+          <button type="submit">提交完成與評價</button>
+        </form>
+
+        <form id="report-form" class="grid-form compact">
+          <label>被檢舉 userId<input name="reportedUserId" /></label>
+          <label>活動 activityId<input name="activityId" /></label>
+          <label>type
+            <select name="type">
+              <option value="NO_SHOW">NO_SHOW</option>
+              <option value="HARASSMENT">HARASSMENT</option>
+              <option value="SPAM">SPAM</option>
+            </select>
+          </label>
+          <label>同時封鎖 userId<input name="blockedUserId" /></label>
+          <label class="full">描述<input name="description" value="活動中出現不當言語，影響體驗。" /></label>
+          <button type="submit">送出檢舉</button>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <h2>8. Admin 後台</h2>
+        <div class="inline-form multi">
+          <button id="admin-login-btn" type="button">切換 Admin 身分</button>
+          <button id="admin-dashboard-btn" type="button">Dashboard</button>
+          <button id="admin-users-btn" type="button">Users</button>
+          <button id="admin-reports-btn" type="button">Reports</button>
+          <button id="admin-activities-btn" type="button">Activities</button>
+        </div>
+        <pre id="admin-output" class="output"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
